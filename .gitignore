@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+tsconfig.tsbuildinfo
+
+# Local SQLite database runtime files
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
