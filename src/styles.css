@@ -79,6 +79,65 @@ body,
   }
 }
 
+.volcano-ring {
+  animation: volcanoRingFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes volcanoRingFloat {
+  from {
+    transform: translateY(0px);
+    opacity: 0.72;
+  }
+  to {
+    transform: translateY(-6px);
+    opacity: 0.9;
+  }
+}
+
+.shrine-beacon {
+  animation: shrinePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes shrinePulse {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.water-shimmer {
+  animation: waterGlint 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes waterGlint {
+  from {
+    opacity: 0.55;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 0.92;
+    transform: translateX(6px);
+  }
+}
+
+.fairy-motes {
+  animation: motesFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes motesFloat {
+  from {
+    transform: translateY(4px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 0.95;
+  }
+}
+
 /* ==================== MINIMAL CORNER HUD ==================== */
 
 .corner-hud {
@@ -223,12 +282,12 @@ body,
 .spelling-stage {
   position: relative;
   width: 100%;
-  max-width: 860px;
+  max-width: 1120px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(22px, 3.6vh, 36px);
-  padding: 10px 8px 14px;
+  gap: clamp(20px, 3.4vh, 34px);
+  padding: 8px 12px 12px;
 }
 
 .sr-hidden-input {
@@ -248,8 +307,8 @@ body,
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 640px;
-  filter: drop-shadow(0 12px 18px rgba(43, 26, 16, 0.2));
+  max-width: 680px;
+  filter: drop-shadow(0 12px 18px rgba(43, 26, 16, 0.22));
 }
 
 .scroll-roller {
@@ -295,7 +354,7 @@ body,
   position: relative;
   flex: 1;
   min-height: 122px;
-  padding: 28px 42px;
+  padding: 28px 98px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -369,65 +428,131 @@ body,
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
 }
 
+.pronounce-hint-btn {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 58px;
+  padding: 7px 10px 6px;
+  background: linear-gradient(180deg, #fff6cf 0%, #f7ca59 100%);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background 0.15s ease;
+}
+
+.pronounce-hint-btn:hover {
+  transform: translateY(calc(-50% - 2px)) scale(1.04);
+  background: linear-gradient(180deg, #fffbe2 0%, #ffd56b 100%);
+  box-shadow: 0 6px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pronounce-hint-btn:active {
+  transform: translateY(calc(-50% + 2px)) scale(0.97);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.pronounce-hint-label {
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.pronounce-hint-playing {
+  background: linear-gradient(180deg, #d7fbff 0%, #6ee7f7 100%);
+  box-shadow:
+    0 0 0 4px rgba(44, 246, 255, 0.45),
+    0 4px 0 var(--ink);
+  animation: pronouncePulse 0.75s ease-in-out infinite;
+}
+
+@keyframes pronouncePulse {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
 /* ==================== CORE PART 2: ENGLISH RUNE INPUT SLOTS ==================== */
 
 .rune-input-rack {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 18px 22px;
-  background: linear-gradient(180deg, rgba(148, 90, 41, 0.92) 0%, rgba(99, 57, 23, 0.95) 100%);
-  border: 4px solid var(--ink);
-  border-radius: 26px;
+  gap: 16px;
+  padding: 26px 34px;
+  background: linear-gradient(180deg, rgba(154, 94, 42, 0.96) 0%, rgba(96, 54, 21, 0.98) 100%);
+  border: 4.5px solid var(--ink);
+  border-radius: 32px;
   box-shadow:
-    0 9px 0 var(--ink),
-    0 18px 28px rgba(43, 26, 16, 0.25),
-    inset 0 3px 0 rgba(255, 214, 153, 0.45);
+    0 11px 0 var(--ink),
+    0 22px 34px rgba(43, 26, 16, 0.3),
+    inset 0 4px 0 rgba(255, 222, 166, 0.52),
+    inset 0 -5px 0 rgba(56, 30, 10, 0.45);
   max-width: 100%;
   cursor: text;
 }
 
 .rune-slot {
   position: relative;
-  width: 64px;
-  height: 76px;
+  width: 86px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #e9d6ae 0%, #faf0d7 100%);
-  border: 3.5px solid var(--ink);
-  border-radius: 16px;
+  background: linear-gradient(180deg, #ead7b0 0%, #fcf3dc 100%);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
   box-shadow:
-    inset 0 5px 0 rgba(99, 57, 23, 0.2),
-    0 4px 0 rgba(43, 26, 16, 0.65);
+    inset 0 6px 0 rgba(99, 57, 23, 0.2),
+    0 5px 0 rgba(43, 26, 16, 0.7);
   transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, box-shadow 0.2s ease;
   user-select: none;
 }
 
+.rack-medium .rune-slot {
+  width: 72px;
+  height: 86px;
+  border-radius: 17px;
+}
+
 .rack-compact .rune-slot {
-  width: 52px;
-  height: 66px;
-  border-radius: 14px;
+  width: 60px;
+  height: 74px;
+  border-radius: 15px;
 }
 
 .rune-separator {
-  font-size: 2rem;
+  font-size: 2.4rem;
   font-weight: 700;
   color: var(--gold-bright);
   text-shadow: 0 2px 0 var(--ink);
-  padding: 0 2px;
+  padding: 0 3px;
 }
 
 .rune-space {
-  width: 20px;
+  width: 24px;
 }
 
 .slot-inner-glow {
   position: absolute;
-  inset: 3px;
-  border-radius: 11px;
+  inset: 4px;
+  border-radius: 14px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -437,22 +562,22 @@ body,
   background: linear-gradient(180deg, #fff9e5 0%, #e4fbff 100%);
   border-color: #0e7fa3;
   box-shadow:
-    0 0 0 3px rgba(36, 224, 242, 0.45),
-    0 0 20px rgba(36, 224, 242, 0.5),
-    0 4px 0 var(--ink);
-  transform: translateY(-2px);
+    0 0 0 4px rgba(36, 224, 242, 0.48),
+    0 0 24px rgba(36, 224, 242, 0.55),
+    0 5px 0 var(--ink);
+  transform: translateY(-3px);
 }
 
 .slot-active .slot-inner-glow {
   opacity: 1;
-  background: radial-gradient(circle, rgba(36, 224, 242, 0.24) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(36, 224, 242, 0.26) 0%, transparent 72%);
 }
 
 .slot-caret {
   position: absolute;
-  bottom: 11px;
-  width: 26px;
-  height: 4px;
+  bottom: 14px;
+  width: 36px;
+  height: 5px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--sheikah-cyan), var(--gold-mid));
   animation: caretPulse 1.05s ease-in-out infinite;
@@ -497,7 +622,7 @@ body,
 .slot-letter {
   position: relative;
   z-index: 2;
-  font-size: 2.35rem;
+  font-size: 3.15rem;
   font-weight: 700;
   line-height: 1;
   text-transform: lowercase;
@@ -510,8 +635,12 @@ body,
   filter: drop-shadow(0 2px 0 rgba(255, 245, 200, 0.85));
 }
 
+.rack-medium .slot-letter {
+  font-size: 2.65rem;
+}
+
 .rack-compact .slot-letter {
-  font-size: 1.95rem;
+  font-size: 2.25rem;
 }
 
 .slot-letter-visible {
@@ -612,24 +741,24 @@ body,
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 68px;
-  height: 68px;
+  width: 88px;
+  height: 88px;
   transform: translate(-50%, -40%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(44, 246, 255, 0.65) 0%,
-    rgba(251, 191, 36, 0.42) 48%,
+    rgba(44, 246, 255, 0.7) 0%,
+    rgba(251, 191, 36, 0.45) 48%,
     rgba(251, 191, 36, 0) 74%
   );
-  filter: blur(6px);
+  filter: blur(7px);
   animation: trailFade 270ms ease-out forwards;
 }
 
 .flying-rune-glyph {
   position: relative;
   display: inline-block;
-  font-size: 2.85rem;
+  font-size: 3.75rem;
   font-weight: 700;
   line-height: 1;
   text-transform: lowercase;
@@ -637,10 +766,10 @@ body,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-  filter: drop-shadow(0 0 12px rgba(44, 246, 255, 0.92))
-    drop-shadow(0 0 22px rgba(245, 179, 53, 0.85))
-    drop-shadow(0 4px 0 rgba(43, 26, 16, 0.7));
+  -webkit-text-stroke: 2.4px var(--ink);
+  filter: drop-shadow(0 0 14px rgba(44, 246, 255, 0.94))
+    drop-shadow(0 0 26px rgba(245, 179, 53, 0.88))
+    drop-shadow(0 5px 0 rgba(43, 26, 16, 0.72));
 }
 
 @keyframes runeFlyIn {
@@ -1328,6 +1457,37 @@ body,
 
 /* ==================== RESPONSIVE ==================== */
 
+@media (max-width: 980px) {
+  .rune-input-rack {
+    gap: 12px;
+    padding: 20px 24px;
+  }
+
+  .rune-slot {
+    width: 68px;
+    height: 82px;
+    border-radius: 16px;
+  }
+
+  .rack-medium .rune-slot {
+    width: 58px;
+    height: 70px;
+  }
+
+  .rack-compact .rune-slot {
+    width: 50px;
+    height: 62px;
+  }
+
+  .slot-letter {
+    font-size: 2.5rem;
+  }
+
+  .flying-rune-glyph {
+    font-size: 3rem;
+  }
+}
+
 @media (max-width: 680px) {
   .corner-hud {
     padding: 14px 14px 0;
@@ -1342,8 +1502,19 @@ body,
   }
 
   .meaning-scroll-body {
-    padding: 22px 20px;
+    padding: 20px 64px 20px 24px;
     min-height: 98px;
+  }
+
+  .pronounce-hint-btn {
+    right: 12px;
+    min-width: 44px;
+    padding: 6px 8px;
+    border-radius: 13px;
+  }
+
+  .pronounce-hint-label {
+    display: none;
   }
 
   .scroll-roller {
@@ -1353,17 +1524,28 @@ body,
 
   .rune-input-rack {
     gap: 8px;
-    padding: 14px 14px;
+    padding: 16px 14px;
+    border-radius: 22px;
   }
 
-  .rune-slot {
-    width: 44px;
-    height: 56px;
-    border-radius: 12px;
+  .rune-slot,
+  .rack-medium .rune-slot,
+  .rack-compact .rune-slot {
+    width: 48px;
+    height: 60px;
+    border-radius: 13px;
+    border-width: 3px;
   }
 
-  .slot-letter {
-    font-size: 1.7rem;
+  .slot-letter,
+  .rack-medium .slot-letter,
+  .rack-compact .slot-letter {
+    font-size: 1.85rem;
+  }
+
+  .slot-caret {
+    width: 22px;
+    bottom: 9px;
   }
 
   .quick-add-form {

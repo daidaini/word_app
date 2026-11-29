@@ -317,3 +317,34 @@ export const MasteredMedalIcon: React.FC<IconProps> = ({ className, size = 24 })
     />
   </svg>
 );
+
+export const PronounceHintIcon: React.FC<IconProps> = ({ className, size = 22 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 28 28"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M4.5 10.8H9.2L15.4 6V22L9.2 17.2H4.5C3.7 17.2 3.1 16.6 3.1 15.8V12.2C3.1 11.4 3.7 10.8 4.5 10.8Z"
+      fill="#2CEEF0"
+      stroke="#2B1A10"
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M19 10.4C20.9 12.1 20.9 15.9 19 17.6"
+      stroke="#2B1A10"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+    />
+    <path
+      d="M22.2 7.6C25.3 10.8 25.3 17.2 22.2 20.4"
+      stroke="#D98216"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);

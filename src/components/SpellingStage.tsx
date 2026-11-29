@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AttemptOutcome, WordEntry } from '../types';
 import { buildWordSlots, evaluateSpelling, extractTargetLetters } from '../lib/learningEngine';
+import { pronounceWord, stopPronunciation } from '../lib/pronunciation';
 import { soundEngine } from '../lib/soundEngine';
+import { PronounceHintIcon } from './Icons';
 
 interface FlyingLetter {
   id: number;
@@ -46,12 +48,14 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
   const [flyingLetters, setFlyingLetters] = useState<FlyingLetter[]>([]);
   const [landedPulseIdx, setLandedPulseIdx] = useState<number | null>(null);
   const [bursts, setBursts] = useState<ImpactBurst[]>([]);
+  const [isPronouncing, setIsPronouncing] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const hiddenInputRef = useRef<HTMLInputElement | null>(null);
   const flightCounterRef = useRef(0);
   const timersRef = useRef<number[]>([]);
+  const pronounceTokenRef = useRef(0);
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -63,17 +67,37 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
   // Reset stage cleanly whenever the active word changes
   useEffect(() => {
     clearTimers();
+    stopPronunciation();
+    pronounceTokenRef.current += 1;
     setTyped([]);
     setPhase('typing');
     setOutcome(null);
     setFlyingLetters([]);
     setLandedPulseIdx(null);
     setBursts([]);
+    setIsPronouncing(false);
   }, [wordEntry.id, clearTimers]);
 
   useEffect(() => {
-    return () => clearTimers();
+    return () => {
+      clearTimers();
+      stopPronunciation();
+    };
   }, [clearTimers]);
+
+  const handlePronounceHint = useCallback(async () => {
+    if (disabled) return;
+    pronounceTokenRef.current += 1;
+    const token = pronounceTokenRef.current;
+    setIsPronouncing(true);
+    try {
+      await pronounceWord(wordEntry.word, { accent: 'us' });
+    } finally {
+      if (pronounceTokenRef.current === token) {
+        setIsPronouncing(false);
+      }
+    }
+  }, [disabled, wordEntry.word]);
 
   const scheduleTimer = useCallback((fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -206,7 +230,10 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
         return;
       }
 
-      if (e.key === 'Backspace') {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        void handlePronounceHint();
+      } else if (e.key === 'Backspace') {
         e.preventDefault();
         handleBackspace();
       } else if (e.key === 'Enter') {
@@ -224,7 +251,16 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [clearTimers, disabled, handleBackspace, handleEnter, handleLetterInput, onAdvanceNext, phase]);
+  }, [
+    clearTimers,
+    disabled,
+    handleBackspace,
+    handleEnter,
+    handleLetterInput,
+    handlePronounceHint,
+    onAdvanceNext,
+    phase,
+  ]);
 
   // Set of slot indices currently waiting for their flying rune to touch down
   const inFlightIndices = useMemo(() => {
@@ -235,7 +271,12 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
     return set;
   }, [flyingLetters]);
 
-  const isCompactWord = totalLetterSlots >= 11;
+  const rackSizeClass =
+    totalLetterSlots >= 13
+      ? 'rack-compact'
+      : totalLetterSlots >= 10
+        ? 'rack-medium'
+        : 'rack-large';
 
   const feedbackText = useMemo(() => {
     if (!outcome) return null;
@@ -312,6 +353,20 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
           <p className="meaning-text" data-testid="word-meaning">
             {wordEntry.meaning}
           </p>
+          <button
+            type="button"
+            className={`pronounce-hint-btn ${isPronouncing ? 'pronounce-hint-playing' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              void handlePronounceHint();
+            }}
+            title="发音提示 (Tab)"
+            aria-label="发音提示"
+            data-testid="pronounce-hint-btn"
+          >
+            <PronounceHintIcon size={22} />
+            <span className="pronounce-hint-label">发音</span>
+          </button>
         </div>
         <div className="scroll-roller scroll-roller-right" aria-hidden="true">
           <span className="roller-cap roller-cap-top" />
@@ -323,7 +378,7 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
       <section
         className={`rune-input-rack ${phase === 'failure' ? 'rack-shake' : ''} ${
           phase === 'success' ? 'rack-victory' : ''
-        } ${isCompactWord ? 'rack-compact' : ''}`}
+        } ${rackSizeClass}`}
         aria-label="英文单词输入区域"
         data-testid="rune-input-rack"
       >
@@ -418,7 +473,7 @@ export const SpellingStage: React.FC<SpellingStageProps> = ({
         )}
 
         {phase === 'typing' && (
-          <p className="subtle-key-hint">直接键入字母 · Backspace 退格 · Enter 跳过</p>
+          <p className="subtle-key-hint">直接键入字母 · Tab 发音提示 · Backspace 退格 · Enter 跳过</p>
         )}
       </div>
 

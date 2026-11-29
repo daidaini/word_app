@@ -5,10 +5,11 @@ node_modules/
 dist/
 tsconfig.tsbuildinfo
 
-# Local SQLite database runtime files
+# Local SQLite database & pronunciation cache runtime files
 data/*.sqlite
 data/*.sqlite-wal
 data/*.sqlite-shm
+data/audio/
 
 # Logs & OS files
 *.log

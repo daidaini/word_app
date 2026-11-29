@@ -86,6 +86,7 @@ npm test
 ### 主界面快捷键
 
 - `A`–`Z`：输入字母（不区分大小写，空格/连字符自动跳过）
+- `Tab`：播放当前单词发音提示（优先真人读音 + 本地缓存，离线降级浏览器语音）
 - `Backspace`：退格删除上一个字母
 - `Enter`：答题中提交/跳过；结果展示阶段继续下一题
 - `Space`：结果展示阶段快速继续下一题
@@ -140,6 +141,7 @@ npm test
 | `PUT /api/words` | 整体替换词库（如清空词库） |
 | `POST /api/words/starter` | 恢复 24 词默认冒险词库 |
 | `PUT /api/meta` | 更新 `cycleSeenIds` 与 `soundMuted` |
+| `GET /api/pronounce?word=...&accent=us\|uk` | 获取真人英语发音并缓存至 `data/audio/`（失败时前端自动降级浏览器语音） |
 
 ---
 

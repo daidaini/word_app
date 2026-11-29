@@ -1,4 +1,5 @@
 import { WordDatabase } from './db.mjs';
+import { PronunciationService } from './pronunciation.mjs';
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -44,8 +45,9 @@ function readJsonBody(req) {
 /**
  * Creates a reusable Connect/Node HTTP middleware serving /api/* backed by SQLite.
  */
-export function createSqliteApiHandler(dbInstance) {
+export function createSqliteApiHandler(dbInstance, options = {}) {
   const db = dbInstance ?? new WordDatabase();
+  const pronunciation = options.pronunciationService ?? new PronunciationService();
 
   async function handleRequest(req, res, next) {
     const rawUrl = req.url || '/';
@@ -62,6 +64,28 @@ export function createSqliteApiHandler(dbInstance) {
     const method = (req.method || 'GET').toUpperCase();
 
     try {
+      // GET /api/pronounce?word=...&accent=us|uk
+      if (method === 'GET' && pathname === '/api/pronounce') {
+        const word = url.searchParams.get('word') || '';
+        const accent = url.searchParams.get('accent') || 'us';
+        const audio = await pronunciation.getAudio(word, accent);
+        if (!audio.ok) {
+          sendJson(res, audio.status || 404, {
+            ok: false,
+            fallback: audio.fallback,
+            error: audio.error,
+          });
+          return true;
+        }
+        res.statusCode = 200;
+        res.setHeader('Content-Type', audio.contentType);
+        res.setHeader('Content-Length', String(audio.buffer.length));
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.setHeader('X-Pronunciation-Source', audio.source);
+        res.end(audio.buffer);
+        return true;
+      }
+
       // GET /api/state
       if (method === 'GET' && pathname === '/api/state') {
         sendJson(res, 200, db.getState());
