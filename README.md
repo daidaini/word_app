@@ -81,6 +81,21 @@ npm test
 
 ---
 
+## 内置词库文件
+
+`data/vocabulary/` 下提供四份可直接导入的词库，按学段递进编写，**四份之间没有任何重复词条**，依次导入即可得到 2212 词的完整词库：
+
+| 文件 | 学段 | 词数 |
+| --- | --- | --- |
+| `jiangsu-primary-yilin-english.csv` | 小学（译林版 3A–6B 主题） | 367 |
+| `junior-high-core-english.csv` | 初中核心 | 542 |
+| `senior-high-core-english.csv` | 高中核心 | 458 |
+| `cet4-core-english.csv` | 大学英语四级核心 | 845 |
+
+全部为单个单词，不含短语（拼写判定会跳过空格，`ice cream` 会被当作 `icecream` 判对）。文件内 `#` 开头的行是学段/主题注释，导入时自动忽略。
+
+---
+
 ## 键盘操作与词库导入格式
 
 ### 主界面快捷键
