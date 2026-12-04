@@ -96,7 +96,7 @@ export const QuestProgressPanel: React.FC<QuestProgressPanelProps> = ({
                   )}
                 </div>
                 <span className="quest-item-speak" aria-hidden="true">
-                  <PronounceHintIcon size={15} />
+                  <PronounceHintIcon size={18} />
                 </span>
               </button>
             </li>
