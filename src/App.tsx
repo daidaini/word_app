@@ -33,6 +33,7 @@ import {
 } from './components/Icons';
 import { SpellingStage } from './components/SpellingStage';
 import { SessionCompleteCard } from './components/SessionCompleteCard';
+import { QuestProgressPanel } from './components/QuestProgressPanel';
 import { VocabularyModal } from './components/VocabularyModal';
 import { MistakeBookModal } from './components/MistakeBookModal';
 import { NewWordsModal } from './components/NewWordsModal';
@@ -486,6 +487,11 @@ export const App: React.FC = () => {
           />
         ) : null}
       </main>
+
+      {/* Left Translucent Quest Progress Panel */}
+      {!loading && !loadError && words.length > 0 && session.queueIds.length > 0 && (
+        <QuestProgressPanel records={session.records} totalCount={session.queueIds.length} />
+      )}
 
       {/* Modals */}
       {activeModal === 'vocab' && (
